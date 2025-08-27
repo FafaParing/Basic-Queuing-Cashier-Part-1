@@ -11,10 +11,13 @@ namespace Basic_Queuing_Cashier
 
             QueuingForm queuingForm = new QueuingForm();
             CashierWindowQueueForm cashierForm = new CashierWindowQueueForm();
+            DisplayMonitorForm displayForm = new DisplayMonitorForm();
 
             cashierForm.Show();
+            displayForm.Show();
             Application.Run(queuingForm);
             Application.Run(new QueuingForm());
+            Application.Run(new DisplayMonitorForm());
         }
     }
 }

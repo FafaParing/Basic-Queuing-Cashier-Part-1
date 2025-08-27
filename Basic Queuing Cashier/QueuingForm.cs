@@ -1,6 +1,10 @@
+using System;
+using System.Windows.Forms;
+
 namespace Basic_Queuing_Cashier
-{
+{    //comment
     public partial class QueuingForm : Form
+
     {
         private CashierClass cashier;
 
@@ -12,9 +16,9 @@ namespace Basic_Queuing_Cashier
 
         private void btnCashier_Click(object sender, EventArgs e)
         {
-            lblQueue.Text = cashier.CashierGeneratedNumber("P - ");
-            CashierClass.getNumberInQueue = lblQueue.Text;
-            CashierClass.CashierQueue.Enqueue(CashierClass.getNumberInQueue);
+            string newNumber = cashier.CashierGeneratedNumber("P - ");
+            lblQueue.Text = newNumber;
+            cashier.AddToQueue(newNumber);
         }
     }
 }

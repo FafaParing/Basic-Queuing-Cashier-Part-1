@@ -1,12 +1,5 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Basic_Queuing_Cashier
@@ -14,13 +7,14 @@ namespace Basic_Queuing_Cashier
     public partial class CashierWindowQueueForm : Form
     {
         private System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-
+        // ayaw magcommit pag walang bago
+        //elizer
         public CashierWindowQueueForm()
         {
             InitializeComponent();
             listCashierQueue.View = View.List;
 
-            timer.Interval = 1000; 
+            timer.Interval = 1000;
             timer.Tick += timer1_Tick;
             timer.Start();
         }
@@ -28,8 +22,8 @@ namespace Basic_Queuing_Cashier
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             DisplayCashierQueue(CashierClass.CashierQueue);
-
         }
+
         public void DisplayCashierQueue(IEnumerable CashierList)
         {
             listCashierQueue.Items.Clear();
@@ -41,9 +35,11 @@ namespace Basic_Queuing_Cashier
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (CashierClass.CashierQueue.Count > 0)
+            string servingNow = CashierClass.PeekNext();
+
+            if (servingNow != null)
             {
-                CashierClass.CashierQueue.Dequeue();
+                CashierClass.DequeueNext(); 
                 DisplayCashierQueue(CashierClass.CashierQueue);
             }
             else
@@ -55,7 +51,6 @@ namespace Basic_Queuing_Cashier
         private void timer1_Tick(object sender, EventArgs e)
         {
             DisplayCashierQueue(CashierClass.CashierQueue);
-
         }
     }
 }
